@@ -24,3 +24,12 @@ exports[`html statement contains customer name and totals 1`] = `
 <p>You earned <em>47</em> credits</p>
 "
 `;
+
+exports[`statement with history and pastoral types 1`] = `
+"Statement for BigCoII
+ Henry V: $574.00 (53 seats)
+ As You Like It: $530.00 (55 seats)
+Amount owed is $1,104.00
+You earned 46 credits
+"
+`;
