@@ -1,6 +1,10 @@
 'use strict';
 
 function statement(invoice, plays) {
+    function playFor(perf) {
+        return plays[perf.playID];
+    }
+
     let totalAmount = 0;
     let volumeCredits = 0;
     let result = `Statement for ${invoice.customer}\n`;
@@ -8,13 +12,9 @@ function statement(invoice, plays) {
         { style: "currency", currency: "USD", minimumFractionDigits: 2 }).format;
 
     for (let perf of invoice.performances) {
-        const play = plays[perf.playID];
-
-        volumeCredits += calculateCredits(perf, play);
-        const thisAmount = calculateAmount(perf, play);
-
-        result += ` ${play.name}: ${format(thisAmount / 100)} (${perf.audience} seats)\n`;
-        totalAmount += thisAmount;
+        volumeCredits += calculateCredits(perf, playFor(perf));
+        result += ` ${playFor(perf).name}: ${format(calculateAmount(perf, playFor(perf)) / 100)} (${perf.audience} seats)\n`;
+        totalAmount += calculateAmount(perf, playFor(perf));
     }
     result += `Amount owed is ${format(totalAmount / 100)}\n`;
     result += `You earned ${volumeCredits} credits\n`;
